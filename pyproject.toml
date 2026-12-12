@@ -1,0 +1,42 @@
+[project]
+name = "auto-tuner"
+version = "0.1.0"
+description = "Auto-Tuner: LangGraph ReAct agent that tunes RocksDB parameters for metadata store."
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2",
+    "langfuse>=2.50",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+    "ruff>=0.6",
+]
+cursor = ["cursor-sdk"]
+
+[project.scripts]
+auto-tuner = "optimizer_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["optimizer_agent*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "D", "UP", "B"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

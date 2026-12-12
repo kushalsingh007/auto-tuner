@@ -1,0 +1,13 @@
+{
+  "knobs": [
+    {"name": "rocksdb_write_buffer_size_bytes", "values": ["8388608", "16777216", "33554432", "67108864"], "default": "16777216", "apply_via": "gflag"},
+    {"name": "rocksdb_max_write_buffer_number", "values": ["2", "3", "4"], "default": "2", "apply_via": "gflag"},
+    {"name": "rocksdb_level0_file_num_compaction_trigger", "values": ["4", "6", "8", "12"], "default": "8", "apply_via": "gflag"},
+    {"name": "rocksdb_target_file_size_base_bytes", "values": ["8388608", "16777216", "33554432", "67108864"], "default": "16777216", "apply_via": "gflag"},
+    {"name": "rocksdb_max_bytes_for_level_base", "values": ["67108864", "134217728", "268435456", "536870912"], "default": "134217728", "apply_via": "gflag"},
+    {"name": "rocksdb_max_background_jobs", "values": ["2", "4", "6", "8"], "default": "4", "apply_via": "gflag"},
+    {"name": "rocksdb_block_cache_size_mb", "values": ["16", "32", "64", "128"], "default": "32", "apply_via": "gflag"},
+    {"name": "rocksdb_bloom_filter_num_bits_per_key", "values": ["4", "6", "8", "10"], "default": "4", "apply_via": "gflag"}
+  ],
+  "forbidden": ["compaction_style", "comparator", "merge_operator", "rocksdb_use_wal", "store_num_disks_to_reserve"]
+}
